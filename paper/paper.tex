@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\rad}{rad}
+
+\title{\textbf{Beyond Kronecker--Weber and Second Moments:\\
+Non-Abelian and Unsolvable Frobenius-Group Equiangular Line Hierarchies\\
+($\mathbf{S_3, S_4, S_5, S_6}$), the Universal Seidel Higher-Trace Congruence Tower,\\
+and Cubic-Lattice Obstructions Beyond the Galois--Rayleigh Sandwich}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{8 December 2026}
+\emergencystretch=1.8em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We break two structural walls left open by the abelian-Galois and second-moment theory of real equiangular lines~\cite{Eriksson2026_3RT8,Eriksson2026_2Z0W}: escaping the Kronecker--Weber abelian universe $\Q(\zeta_n)^+$ (and even solvable radical extensions) with exact all-$t \ge 1$ sharpness, and deriving universal higher-trace arithmetic obstructions ($k = 3, 4, 5$) that strictly eliminate finite dimensions passing both Master Cauchy--Schwarz ($F_\mu > 0$) and the Galois--Rayleigh sandwich ($E_\mu > 0$).
+First (Theorem~\ref{thm:frobenius-parseval}), for any odd prime $p \ge 5$ on the affine Frobenius group $\AGL(1, p) = \Z_p \rtimes \F_p^\times$ ($n = p(p-1)$, $r = p-1$) and for any prime $p \equiv 3 \pmod 4$ ($p \ge 7$) on the index-$2$ subgroup $\AGL^+(1, p) = \Z_p \rtimes Q_p$ ($n = p(p-1)/2$, $r = (p-1)/2$), we prove that \emph{every} symmetric $\pm 1$ Cayley sign rule $\chi$ with maximally balanced $\Z_p$-cosets ($|S_b| = |\sum_{a\in\Z_p}\chi(a,b)| = 1$) obeys an exact Parseval--Frobenius norm law: $\sum_{\mathrm{1D}} \lambda_j^2 = r^2$, every eigenvalue of the $r$-dimensional irreducible representation $\rho(A)$ occurs with exact multiplicity $k = p - 1$ and $T_2(\rho(A)) = (p-1)(p^2-1)$ on $\AGL(1,p)$ (resp.\ $\frac{p-1}{4}(p^2-1)$ on $\AGL^+(1,p)$), forcing the universal sharpness ratio $(k+1)T_2/n^2 = (p+1)/p > 1$ and exact all-$t \ge 1$ determination $N_{1/(t\mu-1)}(nt - (p-1)) = nt$ whenever $\chi_{\rho(A)}$ is irreducible over $\Q$ with $\mu > \max_{\mathrm{1D}}\lambda_j$, together with linear-width Hadamard--Walsh consecutive-dimension intervals.
+Second (Theorem~\ref{thm:unsolvable}), using explicit deterministic balanced-coset tables, exact $\Z^{n\times n}$ minimal annihilators, and pure-$\F_q[y]$ Dedekind Frobenius-cycle / Ferrari-resolvent certificates, we realize four non-abelian and \emph{unsolvable} totally real Galois groups with exact all-$t \ge 1$ sharpness: $F_{21} = \AGL^+(1,7)$ ($\Gal \cong S_3$, $N_\alpha(21t - 6) = 21t$), $F_{20} = \AGL(1,5)$ ($\Gal \cong S_4$, $N_\alpha(20t - 4) = 20t$), $F_{55} = \AGL^+(1,11)$ ($\Gal \cong S_5$, \emph{unsolvable by radicals}, $N_\alpha(55t - 10) = 55t$), and $F_{42} = \AGL(1,7)$ ($\Gal \cong S_6$, \emph{unsolvable by radicals}, $N_\alpha(42t - 6) = 42t$), contrasted with the exact abelian collapse of $\Z_p$-constant coset rules.
+Third (Theorem~\ref{thm:trace-tower}), writing $A = J_N - 2M$ for any symmetric $\pm 1$ matrix with diagonal $+1$ and simple graph $M$ ($|E|$ edges), we prove the universal higher-trace congruence tower for $k \in \{3, 4, 5\}$: $\Tr(A^3) \equiv N^3 \pmod{12}$ ($\pmod{24}$ for even $N$), $\Tr(A^4) \equiv N^4 \pmod{16}$ ($\pmod{64}$ for even $N$), $\Tr(A^5) \equiv N^5 \pmod{20}$ ($\pmod{160}$ for even $N$), and the triple-locked odd-$N$ edge-parity law $\frac{\Tr(A^3)-N^3}{12} \equiv \frac{\Tr(A^4)-N^4}{16} \equiv \frac{\Tr(A^5)-N^5}{20} \equiv |E| \pmod 2$, together with its sharp breakdown at $k = 9$ (witnessed by a $5 \times 5$ triangle flip with $\Tr(A^9) - 5^9 = -1{,}898{,}076 \equiv 24 \not\equiv 0 \pmod{36}$).
+Fourth (Theorem~\ref{thm:cubic-lattice}), $r = 3$ integral-cubic discriminant bounds combined with our trace tower eliminate finite dimensions surviving both $F_\mu > 0$ and $E_\mu > 0$, proving $N_{\alpha(D_7,1)}(11) \le 14$ (unique integer $e_3 = -177$ killed by $\Tr(A^3) \equiv 0 \not\equiv 3 \pmod{12}$) and $N_{1/(\mu_{21}-1)}(25) \le 35$ (empty integer-cubic interval $e_3 \ge -818$ vs.\ $e_3 \le -819$).
+All five Gram realizations ($F_{21}$, $F_{20}$, $F_{55}$, $F_{42}$, and the rank-$1$ Schur border $F_{21}$ at $t=2, u=2, N=44, d=38$) are certified by full $N \times N$ entry-by-entry $P G P^T = L D L^T$ reconstructions in a zero-float AST-audited stdlib Python verifier (0 floats, 0 \texttt{ast.Div}, $6/6$ adversarial \texttt{pytest}), backed by $23$ standalone Mathlib-free Lean~4.36.0 theorems ($23/23$ choice-free, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A family of $N$ equiangular lines in $\R^d$ at common cosine $\alpha = 1/(\mu - 1) \in (0, 1)$ ($\mu > 2$) is equivalent to a symmetric shifted Seidel matrix $A = I_N + S \in \{-1, +1\}^{N \times N}$ ($A_{ii} = +1$) such that
+\begin{equation}\label{eq:gram}
+  G \;=\; \mu I_N - A \;\succeq\; 0, \qquad \rank(G) \;\le\; d,
+\end{equation}
+so $\lambda_{\max}(A) \le \mu$ and, whenever $N > d$, $\mu$ is an eigenvalue of $A$ of multiplicity at least $\ell \coloneqq N - d \ge 1$~\cite{vanLintSeidel1966,LemmensSeidel1973,GreavesKMS2016}. While Jiang, Tidor, Yao, Zhang, and Zhao~\cite{JTYZZ2021} (following~\cite{BDKS2018,BukhCox2020}) established the asymptotic limit of $N_\alpha(d)$ as $d \to \infty$ via non-effective Ramsey thresholds, our companion works~\cite{Eriksson2026_3RT8,Eriksson2026_2Z0W} developed an effective, Ramsey-free algebraic-spectral theory for real algebraic integers $\mu \in \cO_K$ of arbitrary degree $m = [\Q(\mu):\Q] \ge 2$ using:
+(i) the Master Cauchy--Schwarz Galois-Trace inequality $F_\mu(N, d) = (N^2 - \ell T_2)(N - m\ell) - (N - \ell T_1)^2 \ge 0$ and Forbidden-Gap Monotonicity~\cite{Eriksson2026_3RT8};
+(ii) the dual Galois--Rayleigh upper-moment obstruction $E_\mu(N, d) = r(r-1)\mu^2 - 2(r-1)S_1\mu + S_1^2 - S_2 \ge 0$ (where $r = N - m\ell$, $S_1 = N - \ell T_1$, $S_2 = N^2 - \ell T_2$), which breaks the asymptotic multiplicity barrier $N \le \frac{m}{m-1} d$ without Ramsey constants~\cite{Eriksson2026_2Z0W}; and
+(iii) multi-rank Hadamard--Walsh Schur-complement borders closing the rank-$1$ Schur-limited phase across all even-degree Gauss-period families~\cite{Eriksson2026_2Z0W}.
+
+Two fundamental structural barriers remained open at the end of~\cite{Eriksson2026_2Z0W}:
+\begin{enumerate}
+  \item \emph{The Kronecker--Weber / Solvable Wall:} All sharp arbitrary-degree constructions in~\cite{Eriksson2026_3RT8,Eriksson2026_2Z0W}---Chebyshev--cosecant circulants $D_p$, prime-conductor Gauss periods, $(\Z/2\Z)^s$ conference tensors, and composite circulants $D_{p_1}\otimes\dots\otimes D_{p_s}$---live inside maximal real cyclotomic fields $\Q(\zeta_n)^+$. By the Kronecker--Weber theorem, every Galois group realized so far was \emph{abelian} (and hence solvable by radicals). Can real equiangular line systems realize \emph{non-abelian} ($S_3, S_4$) and even \emph{unsolvable} ($S_5, S_6$) totally real Galois groups with exact all-$t \ge 1$ sharpness?
+  \item \emph{The Second-Moment Wall:} Both $F_\mu \ge 0$ and $E_\mu \ge 0$ use only the first two power sums $(S_1, S_2)$ of the $r$ non-conjugate eigenvalues of $A$. Beyond the $\Tr(A^3) \equiv N^3 \pmod{12}$ congruence of~\cite{Eriksson2026_2Z0W}, what exact universal congruences govern higher traces $\Tr(A^k)$ ($k \ge 3$), where do they break down, and can combining $r = 3$ cubic-polynomial realizability with higher-trace congruences strictly eliminate finite dimensions that pass \emph{both} $F_\mu > 0$ and $E_\mu > 0$?
+\end{enumerate}
+
+This paper resolves both problems in Theorems~\ref{thm:frobenius-parseval}--\ref{thm:cubic-lattice}.
+
+\paragraph{Honest Verification Scope.}
+All proofs of Theorems~\ref{thm:frobenius-parseval}--\ref{thm:cubic-lattice} are self-contained below modulo the cited companion inequalities (Master Cauchy--Schwarz, Forbidden-Gap Monotonicity, and Hadamard--Walsh Schur borders from~\cite{Eriksson2026_3RT8,Eriksson2026_2Z0W}). Two independent machine artifacts accompany this manuscript:
+(i) a standalone Mathlib-free Lean~4.36.0 library \texttt{NonAbelianSeidel} ($23$ theorems across four modules, compiled with \texttt{-DwarningAsError=true}, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}, and $23/23$ completely \emph{choice-free}, using only \texttt{[propext]} or \texttt{[propext, Quot.sound]}) formalizing the $\AGL(1,p)$ and $\AGL^+(1,p)$ Parseval--Frobenius norm identities, all-prime all-$t \ge 1$ sharpness margins, the $\AGL(1, p)$ Galois slope upper bound, non-square cubic/quartic discriminants, the $k = 3, 4, 5$ trace-congruence and triple-locked odd-$N$ parity reductions, the $k = 9$ breakdown witness, and the $r = 3$ cubic-discriminant and mod-$12$ exclusions (Lean does not formalize $\R$-valued spectral theory or group representation theory);
+(ii) a self-auditing pure-stdlib Python verifier \texttt{scripts/\allowbreak verify\_\allowbreak nonabelian\_\allowbreak seidel.py} ($322$ exact assertions, $0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} operators, $6/6$ adversarial \texttt{pytest} tests) certifying exact $\Z^{n\times n}$ minimal annihilators, pure-$\F_q[y]$ distinct-degree Dedekind Galois certificates for $S_3, S_4, S_5, S_6$, five full $N \times N$ entry-by-entry $\Q[y]/(Q(y))$ pivoted $P G P^T = L D L^T$ reconstructions (up to $55 \times 55$ degree-$5$ unsolvable $S_5$ and $42 \times 42$ degree-$6$ unsolvable $S_6$), the $k = 3, 4, 5$ trace tower, the $k = 6, \dots, 10$ empirical trace-modulus audit and $k = 9$ counterexample, and both exact $\Q[y]/(Q(y))$ beyond-Rayleigh cubic-lattice obstructions.
+
+\section{Balanced-Coset Frobenius Representation Theory and All-Prime Sharpness}
+\label{sec:frobenius}
+
+For an odd prime $p \ge 5$ and a subgroup $H = \langle g \rangle \le \F_p^\times$ of order $r \mid (p - 1)$, let $F_{p,r} = \Z_p \rtimes H$ be the Frobenius group of order $n = p r$ with multiplication $(a_1, b_1)(a_2, b_2) = (a_1 + g^{b_1} a_2 \bmod p,\; b_1 + b_2 \bmod r)$ and inverse $(a, b)^{-1} = (-g^{-b} a \bmod p,\; -b \bmod r)$. We focus on the two maximal cases:
+\begin{itemize}
+  \item \textbf{Full affine group $\AGL(1, p) = F_{p, p-1}$} ($p \ge 5$, $r = p - 1$, $n = p(p-1)$);
+  \item \textbf{Half-affine group $\AGL^+(1, p) = F_{p, (p-1)/2}$} ($p \equiv 3 \pmod 4$, $p \ge 7$, $H = Q_p$ the quadratic residues mod $p$, $r = (p-1)/2$ odd, $-1 \notin H$, $n = p(p-1)/2$).
+\end{itemize}
+Given a symmetric sign function $\chi : F_{p,r} \to \{-1, +1\}$ satisfying $\chi(0, 0) = +1$ and $\chi(x^{-1}) = \chi(x)$, define the symmetric $\pm 1$ Cayley matrix $A_\chi \in \{-1, +1\}^{n \times n}$ by $(A_\chi)_{x, y} = \chi(x^{-1} y)$ (diagonal $+1$), and its $\Z_p$-coset sums $S_b \coloneqq \sum_{a \in \Z_p} \chi(a, b) \in \Z$ ($0 \le b \le r - 1$). Because $p$ is odd, the minimum possible magnitude of each coset sum is $|S_b| = 1$.
+
+\begin{theorem}[Balanced-Coset Parseval--Frobenius Norm Law and Universal All-$t \ge 1$ Sharpness]
+\label{thm:frobenius-parseval}
+Let $G$ be either $\AGL(1, p)$ ($p \ge 5$, $r = p - 1$, $n = p(p-1)$) or $\AGL^+(1, p)$ ($p \equiv 3 \pmod 4$, $p \ge 7$, $r = (p-1)/2$, $n = p(p-1)/2$), and let $\chi : G \to \{-1, +1\}$ be any symmetric sign rule ($\chi(0,0) = +1$, $\chi(x^{-1}) = \chi(x)$) whose $\Z_p$-cosets are maximally balanced: $|S_b| = 1$ for every $b \in \{0, \dots, r - 1\}$.
+\begin{enumerate}
+  \item \textbf{Exact Parseval--Frobenius squared-norm law:} The $r$ one-dimensional characters of $G/\Z_p \cong \Z_r$ contribute eigenvalues $\lambda_{\mathrm{1D}, j}$ ($0 \le j \le r - 1$) satisfying $\sum_{j=0}^{r-1} \lambda_{\mathrm{1D}, j}^2 = r^2$ and $\max_j |\lambda_{\mathrm{1D}, j}| \le r$. On the remaining $(n - r)$-dimensional orthogonal complement, the characteristic polynomial of $A_\chi$ factors as $Q(y)^{p-1}$ where $Q(y) \coloneqq \det(y I_r - \rho(A_\chi)) \in \Z[y]$ (via $\rho^{\oplus (p-1)}$ on $\AGL(1, p)$, and via $(\rho \oplus \bar\rho)^{\oplus (p-1)/2}$ with identical real spectra on $\AGL^+(1, p)$), so every simple eigenvalue of $\rho(A_\chi)$ not in the $1\mathrm{D}$ spectrum appears in $A_\chi$ with exact multiplicity $k = p - 1$, and $\rho(A_\chi)$ has exact squared Frobenius norm
+  \begin{equation}\label{eq:frob-t2}
+    T_2\bigl(\rho(A_\chi)\bigr) \;\coloneqq\; \Tr\bigl(\rho(A_\chi)^2\bigr) \;=\;
+    \begin{cases}
+      (p - 1)(p^2 - 1) & \text{if } G = \AGL(1, p),\\[4pt]
+      \dfrac{p - 1}{4}(p^2 - 1) & \text{if } G = \AGL^+(1, p).
+    \end{cases}
+  \end{equation}
+  In particular, when $S_0 = -1$ and $S_b = +1$ for all $1 \le b \le r - 1$, the $1\mathrm{D}$ spectrum is explicitly $\{r - 2, (-2)^{r-1}\}$.
+  \item \textbf{Universal all-prime, all-$t \ge 1$ exact sharpness:} Whenever the characteristic polynomial $Q(y) \coloneqq \det(y I_r - \rho(A_\chi)) \in \Z[y]$ is irreducible over $\Q$ (degree $m = r$) and its largest root $\mu = \lambda_{\max}(\rho(A_\chi))$ satisfies $\mu > \max(\max_j \lambda_{\mathrm{1D}, j},\, 2)$, the Master Galois--Cauchy--Schwarz sharpness ratio is identically
+  \begin{equation}\label{eq:frob-ratio}
+    \frac{(k + 1) T_2(\mu)}{n^2} \;=\; \frac{p + 1}{p} \;>\; 1,
+  \end{equation}
+  and $(nt + 1)^2 < (k + 1) t^2 T_2(\mu)$ holds for \emph{every} $t \ge 1$ (with $m(k+1) = r p = n < nt + 1$). Consequently,
+  \begin{equation}\label{eq:frob-sharp}
+    N_{\frac{1}{t\mu - 1}}\!\bigl(n t - (p - 1)\bigr) \;=\; n t \qquad \forall\, t \ge 1.
+  \end{equation}
+  \item \textbf{Linear-width consecutive-dimension intervals:} Under the hypotheses of~(2), the Galois-trace border slope satisfies $\mathrm{slope}_{\mathrm{Gal}} = \sqrt{(k+1)T_2(\mu)} - n < \frac{n}{2p}$ ($= (p-1)/2$ on $\AGL(1,p)$ and $(p-1)/4$ on $\AGL^+(1,p)$). Whenever $\mu^2/n > \mathrm{slope}_{\mathrm{Gal}}$ (which holds for all four witnesses of Theorem~\ref{thm:unsolvable}), even rank-$1$ Schur borders ($2 \mid t$) yield full Galois-limited intervals $N_{1/(t\mu-1)}(d) = d + (p - 1)$ of width $\Theta(nt)$; more generally, whenever $\mu^2 > n$ (in particular whenever $\mu = \max_i |\lambda_i(\rho(A_\chi))|$, since $T_2/(rn) = (p+1)/p > 1$), Hadamard--Walsh borders of order $h = 2^a \mid t$ with $h - 1 \ge \lceil \frac{n}{2p} \rceil$ dominate $\mathrm{slope}_{\mathrm{Gal}}$ uniformly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} By Mackey's criterion for semidirect products $G = \Z_p \rtimes H$~\cite[Section~8.2]{Serre1977}, the irreducible complex representations of $G$ consist of the $r$ one-dimensional characters $\psi_j$ factoring through $G/\Z_p \cong \Z_r$, together with $q \coloneqq (p - 1)/r$ irreducible representations $\rho_\omega = \mathrm{Ind}_{\Z_p}^G(\eta_\omega)$ of dimension $r$ indexed by the $H$-orbits on $\widehat{\Z_p}\setminus\{1\}$.
+On the $1\mathrm{D}$ sector, $\psi_j(A_\chi) = \sum_{b=0}^{r-1} S_b e^{2\pi i j b / r}$ ($0 \le j \le r - 1$), which are the eigenvalues of the $r \times r$ circulant with first row $(S_0, \dots, S_{r-1})$. By finite Fourier Parseval and $|S_b| = 1$,
+\[
+  \sum_{j=0}^{r-1} \lambda_{\mathrm{1D}, j}^2 \;=\; r \sum_{b=0}^{r-1} S_b^2 \;=\; r^2,
+\]
+and $|\lambda_{\mathrm{1D}, j}| \le \sum_{b=0}^{r-1} |S_b| = r$. When $S_0 = -1$ and $S_{b\ne 0} = +1$, the circulant is $J_r - 2 I_r$ with exact eigenvalues $\{r - 2, (-2)^{r-1}\}$.
+
+For $G = \AGL(1, p)$, $q = 1$, so the regular representation decomposes as $\bigoplus_{j=0}^{p-2} \psi_j \oplus \rho^{\oplus (p-1)}$. Thus every eigenvalue of the Hermitian matrix $\rho(A_\chi)$ appears in $A_\chi$ with multiplicity $k = p - 1$, and $\chi_{\rho(A_\chi)}(y) \in \Z[y]$ because $\chi_{A_\chi}(y) \in \Z[y]$ and the $1\mathrm{D}$ factor lies in $\Z[y]$ (or directly since $\rho$ is realizable over $\Q$ as the $(p-1)$-dimensional standard permutation representation on $\mathbf{1}_p^\perp$). Since $\Tr(A_\chi^2) = n^2 = p^2(p-1)^2$, subtracting $\sum \lambda_{\mathrm{1D},j}^2 = (p-1)^2$ gives $(p-1) T_2(\rho(A_\chi)) = (p-1)^2(p^2-1)$, i.e.\ $T_2 = (p-1)(p^2-1)$ (Lean~4: \texttt{agl\_parseval\_trace\_norm}).
+
+For $G = \AGL^+(1, p)$ ($p \equiv 3 \pmod 4$, $r = (p-1)/2$), $q = 2$ and $-1 \notin Q_p$, so the two $r$-dimensional irreps $\rho$ and $\bar\rho$ are complex conjugates. Because $A_\chi$ is real symmetric, $\bar\rho(A_\chi) = \overline{\rho(A_\chi)}$ has the \emph{exact same} real eigenvalues as $\rho(A_\chi)$. Hence on the $(n - r)$-dimensional complement $\chi_{A_\chi}/\chi_{\mathrm{1D}} = Q(y)^{p-1}$ where $Q(y) = \det(y I_r - \rho(A_\chi)) \in \R[y]$; moreover, the character of $\rho = \mathrm{Ind}_{\Z_p}^G(\eta_1)$ takes values in $\Q(\sqrt{-p})$ (quadratic Gauss sums), so every power sum $\Tr(\rho(A_\chi)^j)$ lies in $\Q(\sqrt{-p}) \cap \R = \Q$, and because every root of $Q$ is an algebraic integer (an eigenvalue of the integer matrix $A_\chi$), we have $Q(y) \in \Z[y]$. Subtracting $\sum \lambda_{\mathrm{1D}, j}^2 = r^2$ from $\Tr(A_\chi^2) = p^2 r^2$ yields $2r\,T_2(\rho(A_\chi)) = r^2(p^2 - 1)$, i.e.\ $T_2(\rho(A_\chi)) = \frac{r}{2}(p^2 - 1) = \frac{p-1}{4}(p^2 - 1)$ (Lean~4: \texttt{agl\_plus\_parseval\_trace\_norm}).
+
+\emph{Proof of~(2).} The $t$-fold blow-up $G_0 = t\mu I_{nt} - A_\chi \otimes J_t$ is PSD of exact rank $nt - k = nt - (p-1)$, establishing $N_{1/(t\mu-1)}(nt - (p-1)) \ge nt$ for all $t \ge 1$. For the matching upper bound with $N_0 = nt + 1$ and $\ell_0 = k + 1 = p$, note that $m\ell_0 = r p = n < nt + 1 = N_0$ for \emph{every} $t \ge 1$, so $r_{\mathrm{rem}} = N_0 - m\ell_0 \ge 1$. Substituting~\eqref{eq:frob-t2} yields $(k+1)T_2(\mu) = p T_2(\mu) = \frac{p+1}{p} n^2$ in both cases (Lean~4: \texttt{agl\_sharpness\_ratio\_identity}), whence
+\[
+  (k + 1) t^2 T_2(\mu) - (nt + 1)^2 \;=\; \frac{n^2}{p} t^2 - 2nt - 1 \;=\; n\left(\frac{n}{p} t^2 - 2t\right) - 1.
+\]
+For $\AGL(1, p)$ ($p \ge 5$), $\frac{n}{p} = p - 1 \ge 4$, so $n(4t^2 - 2t) - 1 \ge 20\cdot 2 - 1 = 39 > 0$ for every $t \ge 1$ (Lean~4: \texttt{agl\_all\_t\_sharpness}). For $\AGL^+(1, p)$ ($p \equiv 3 \pmod 4, p \ge 7$), $\frac{n}{p} = r = \frac{p-1}{2} \ge 3$, so $n(3t^2 - 2t) - 1 \ge 21\cdot 1 - 1 = 20 > 0$ for every $t \ge 1$ (Lean~4: \texttt{agl\_plus\_all\_t\_sharpness}). Thus $N_0^2 < \ell_0 T_2(t\mu)$, forbidding $N_0 = nt + 1$ for all $t \ge 1$ by~\cite[Theorem~2.1]{Eriksson2026_3RT8}.
+
+\emph{Proof of~(3).} Since $(2n + \frac{n}{p})^2 - 4(1 + \frac{1}{p})n^2 = (\frac{n}{p})^2 > 0$ (Lean~4: \texttt{agl\_galois\_slope\_lt\_half\_r} for $\AGL(1, p)$, and the identical algebra dividing by $2$ for $\AGL^+(1, p)$), we have $\mathrm{slope}_{\mathrm{Gal}} = \sqrt{(k+1)T_2} - n < \frac{n}{2p}$. If $\mu = \max_i |\lambda_i(\rho(A_\chi))|$, then $\mu^2 \ge T_2/r$, giving $\mu^2/n \ge T_2/(rn) = (p+1)/p > 1$ in both the $\AGL(1, p)$ and $\AGL^+(1, p)$ cases. Hence whenever $\mu^2 > n$, applying~\cite[Theorem~3.1(1)]{Eriksson2026_2Z0W} with Hadamard order $h = 2^a \mid t$ and $r_H = h - 1 \ge \lceil \frac{n}{2p} \rceil$ gives $\mathrm{slope}_{\mathrm{Schur}}^{(r_H)} = r_H \mu^2/n > r_H \ge \frac{n}{2p} > \mathrm{slope}_{\mathrm{Gal}}$ uniformly.
+\end{proof}
+
+\begin{remark}[Converse Dichotomy: Why Intra-Coset Variation Is Necessary to Escape Kronecker--Weber]
+\label{rem:abelian-collapse}
+If $\chi(a, b) = c_b$ is constant across each $\Z_p$-coset $b$, then $A_\chi = C \otimes J_p$ where $C$ is an $r \times r$ circulant, so every non-zero eigenvalue of $A_\chi$ lies in $\Q(\zeta_r)^+$ (abelian). For example, on $F_{21}$ with constant cosets $(+1, -1, -1)$, $A_{\mathrm{const}} = (2I_3 - J_3) \otimes J_7$ is annihilated in $\Z^{21\times 21}$ by $y(y+7)(y-14)$ (purely rational, degree~$1$, verified in our adversarial \texttt{pytest} suite). Varying $\chi(a, b)$ across $a \in \Z_p$ couples the $r$ coset blocks via non-commuting shift-multiplication matrices, breaking abelian commutativity and generically achieving the full symmetric group $\Gal(Q/\Q) \cong S_r$.
+\end{remark}
+
+\section{Explicit Non-Abelian and Unsolvable Realizations (\texorpdfstring{$S_3, S_4, S_5, S_6$}{S3, S4, S5, S6})}
+\label{sec:unsolvable}
+
+Table~\ref{tab:cosets} specifies four completely explicit, deterministic balanced-coset sign rules $\chi(a, b) \in \{\pm 1\}$ on $F_{21} = \AGL^+(1, 7)$, $F_{20} = \AGL(1, 5)$, $F_{55} = \AGL^+(1, 11)$, and $F_{42} = \AGL(1, 7)$.
+
+\begin{table}[t]
+\centering
+\caption{Explicit deterministic balanced-coset sign tables $\chi(a, b) \in \{+,-\}$ ($a = 0, \dots, p-1$) defining the four non-abelian and unsolvable Frobenius-group Cayley matrices $A_\chi$ of Theorem~\ref{thm:unsolvable}.}
+\label{tab:cosets}
+\smallskip
+\footnotesize
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Group $(p, r, g)$ & $n$ & $\Gal(Q/\Q)$ & Coset Sign Vectors $\chi(\cdot, b)$ ($b = 0, \dots, r-1$) \\
+\midrule
+$F_{21} = \AGL^+(1, 7)$ $(7, 3, 2)$ & $21$ & $S_3$ & $b=0$: \texttt{+-+--+-};\;\; $b=1$: \texttt{+--+++-};\;\; $b=2$: \texttt{+++--+-} \\
+$F_{20} = \AGL(1, 5)$ $(5, 4, 2)$ & $20$ & $S_4$ & $b=0$: \texttt{+-++-};\;\; $b=1$: \texttt{+-+--};\;\; $b=2$: \texttt{+-++-};\;\; $b=3$: \texttt{+---+} \\
+$F_{55} = \AGL^+(1, 11)$ $(11, 5, 4)$ & $55$ & $S_5$ (unsolv.) &
+\begin{tabular}[t]{@{}l@{}}
+$b=0$: \texttt{+--+-++-+--}\quad $b=1$: \texttt{+-+++++----}\\
+$b=2$: \texttt{+++-++---+-}\quad $b=3$: \texttt{+-+-+--++-+}\quad $b=4$: \texttt{+-+-++-+--+}
+\end{tabular} \\
+$F_{42} = \AGL(1, 7)$ $(7, 6, 3)$ & $42$ & $S_6$ (unsolv.) &
+\begin{tabular}[t]{@{}l@{}}
+$b=0$: \texttt{+--++--}\quad $b=1$: \texttt{--+-+++}\quad $b=2$: \texttt{++-+-+-}\\
+$b=3$: \texttt{-++--++}\quad $b=4$: \texttt{++++---}\quad $b=5$: \texttt{-+-+++-}
+\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Explicit Non-Abelian $S_3, S_4$ and Unsolvable $S_5, S_6$ All-$t \ge 1$ Equiangular Hierarchies]
+\label{thm:unsolvable}
+The four balanced-coset Frobenius Cayley matrices $A_\chi$ defined by Table~\ref{tab:cosets} satisfy the exact $\Z^{n\times n}$ characteristic-polynomial factorizations, Dedekind Galois certifications, all-$t \ge 1$ exact determinations, and rank-$1$ Schur-border consecutive-dimension intervals listed in Table~\ref{tab:frob-certs}. In particular:
+\begin{enumerate}
+  \item \textbf{Non-abelian $S_3$ ($F_{21}$):} $Q_{21}(y) = y^3 - 4y^2 - 28y + 80$ is irreducible over $\F_3$ with non-square discriminant $\Delta = 109{,}312 \in (330^2, 331^2)$, certifying $\Gal(Q_{21}/\Q) \cong S_3$, $N_{1/(t\mu_{21}-1)}(21t - 6) = 21t$ for all $t \ge 1$, and exact rank-$1$ Schur-border realizations (including $N = 44, d = 38$ at $t = 2, u = 2$).
+  \item \textbf{Non-abelian $S_4$ ($F_{20}$):} $Q_{20}(y) = y^4 - 4y^3 - 40y^2 + 80y + 160$ is irreducible over $\F_{11}$ with Ferrari resolvent cubic $R(x) = x^3 + 40x^2 - 960x - 34560$ irreducible over $\F_7$ and non-square discriminant $\Delta = 5{,}500{,}108{,}800 \in (74162^2, 74163^2)$, certifying $\Gal(Q_{20}/\Q) \cong S_4$ and $N_{1/(t\mu_{20}-1)}(20t - 4) = 20t$ for all $t \ge 1$.
+  \item \textbf{Unsolvable $S_5$ ($F_{55}$):} $Q_{55}(y) = y^5 - 6y^4 - 132y^3 + 224y^2 + 2560y - 928$ has squarefree distinct-degree factorization patterns $[5]$ over $\F_5$ and $[2, 3]$ over $\F_7$, certifying $\Gal(Q_{55}/\Q) \cong S_5$ (\emph{not solvable by radicals}) and $N_{1/(t\mu_{55}-1)}(55t - 10) = 55t$ for all $t \ge 1$.
+  \item \textbf{Unsolvable $S_6$ ($F_{42}$):} $Q_{42}(y) = y^6 - 8y^5 - 112y^4 + 368y^3 + 3680y^2 + 4864y - 1024$ has squarefree distinct-degree factorization patterns $[6]$ over $\F_{11}$, $[1, 2, 3]$ over $\F_{29}$, and $[1, 5]$ over $\F_{37}$, certifying $\Gal(Q_{42}/\Q) \cong S_6$ (\emph{not solvable by radicals}) and $N_{1/(t\mu_{42}-1)}(42t - 6) = 42t$ for all $t \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Symmetry $\chi(x^{-1}) = \chi(x)$, maximal coset balance $|S_b| = 1$, exact $\Z^{n\times n}$ minimal annihilation $(\prod_{\lambda \in \mathrm{1D}_{\mathrm{dist}}} (y - \lambda)) Q(y) = 0$, exact trace moments $\Tr(A^j)$ ($j = 1, 2, 3, 4$), exact Sturm isolation of $\mu = \lambda_{\max}(Q) > \max_{\mathrm{1D}}\lambda_j$, and full $N \times N$ entry-by-entry $P G P^T = L D L^T$ reconstructions over $\Q[y]/(Q(y))$ of exact rank $n - k$ are certified unconditionally by our zero-float stdlib verifier (Section~\ref{sec:certs}). Since $G = \mu I_n - A \succeq 0$ has exact rank $n - k$, every root of $Q$ is real, $\mu$ has exact multiplicity $k = p - 1$, and Theorem~\ref{thm:frobenius-parseval}(2) immediately yields all-$t \ge 1$ sharpness (Lean~4: \texttt{f21\_s3\_all\_t\_sharpness} through \texttt{f42\_s6\_all\_t\_sharpness}).
+
+For the Galois group certifications via Dedekind's Frobenius-cycle theorem~\cite[Theorem~13.4.5]{Cox2012}:
+\begin{itemize}
+  \item \emph{$S_3$ on $Q_{21}$:} Irreducibility mod~$3$ implies irreducibility over $\Q$; non-square $\Delta = 109{,}312$ (Lean~4: \texttt{f21\_s3\_discriminant\_nonsquare}) rules out $A_3$, forcing $\Gal(Q_{21}/\Q) \cong S_3$.
+  \item \emph{$S_4$ on $Q_{20}$:} Irreducibility of both $Q_{20}$ and its Ferrari resolvent cubic $R(x) = x^3 + 40x^2 - 960x - 34560$ over $\Q$ (each certified irreducible mod a good prime by pure-$\F_q[y]$ distinct-degree factorization) forces $\Gal(Q_{20}/\Q) \in \{A_4, S_4\}$; non-square $\Delta = 5{,}500{,}108{,}800$ (Lean~4: \texttt{f20\_s4\_discriminant\_nonsquare}) forces $\Gal(Q_{20}/\Q) \cong S_4$.
+  \item \emph{Unsolvable $S_5$ on $Q_{55}$:} Pattern $[5]$ mod~$5$ proves irreducibility over $\Q$ and supplies a $5$-cycle $\sigma_5 \in \Gal(Q_{55}/\Q)$; pattern $[2, 3]$ mod~$7$ supplies an element $\tau_{2,3}$ whose cube $\tau_{2,3}^3$ is a transposition. Because $5$ is prime, a subgroup of $S_5$ containing a $5$-cycle and a transposition is all of $S_5$.
+  \item \emph{Unsolvable $S_6$ on $Q_{42}$:} Pattern $[6]$ mod~$11$ proves irreducibility over $\Q$ (hence $\Gal(Q_{42}/\Q) \le S_6$ is transitive); pattern $[1, 5]$ mod~$37$ supplies a $5$-cycle, which together with transitivity implies $2$-transitivity (hence primitivity); pattern $[1, 2, 3]$ mod~$29$ supplies an element whose cube is a transposition. The normal subgroup generated by all transpositions in a primitive subgroup of $S_6$ is transitive and hence has a single orbit of size~$6$, forcing $\Gal(Q_{42}/\Q) \cong S_6$.
+\end{itemize}
+Finally, for all four seeds we have $\mu^2/n > \mathrm{slope}_{\mathrm{Gal}}$ (Table~\ref{tab:frob-certs}), so rank-$1$ Schur borders ($2 \mid t$) already generate full Galois-limited consecutive-dimension intervals.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Certified non-abelian ($S_3, S_4$) and unsolvable ($S_5, S_6$) Frobenius-group equiangular line realizations, exact $\Z^{n\times n}$ minimal annihilators, Dedekind Galois certificates, Schur-vs.-Galois border slopes, and full $N \times N$ zero-float $\Q[y]/(Q(y))$ $LDL^T$ reconstructions.}
+\label{tab:frob-certs}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccl@{}}
+\toprule
+Certificate ID & Group & $m$ & $\Gal(Q/\Q)$ & $N$ & $d$ & $k$ & $T_2$ & $\frac{\mu^2/n}{\mathrm{slope}_{\mathrm{Gal}}}$ & Dedekind / Galois Cert.\ \& Minimal Poly.\ $Q(y)$ \\
+\midrule
+\texttt{F21\_S3} & $\AGL^+(1,7)$ & $3$ & $S_3$ & $21$ & $15$ & $6$ & $72$ & $1.35\times$ & $\F_3:[3]$, $\Delta\neq\square$;\; $y^3{-}4y^2{-}28y{+}80$ \\
+\texttt{F20\_S4} & $\AGL(1,5)$ & $4$ & $S_4$ & $20$ & $16$ & $4$ & $96$ & $1.48\times$ & $\F_{11}:[4]$, $R/\F_7:[3]$, $\Delta\neq\square$;\; $y^4{-}4y^3{-}40y^2{+}80y{+}160$ \\
+\texttt{F55\_S5\_UNSOLV} & $\AGL^+(1,11)$ & $5$ & $S_5$ (unsolv.) & $55$ & $45$ & $10$ & $300$ & $1.36\times$ & $\F_5:[5]$, $\F_7:[2,3]$;\; $y^5{-}6y^4{-}132y^3{+}224y^2{+}2560y{-}928$ \\
+\texttt{F42\_S6\_UNSOLV} & $\AGL(1,7)$ & $6$ & $S_6$ (unsolv.) & $42$ & $36$ & $6$ & $288$ & $1.29\times$ & $\F_{11}:[6]$, $\F_{29}:[1,2,3]$, $\F_{37}:[1,5]$;\; $Q_{42}(y)$ \\
+\texttt{F21\_S3\_t2\_u2} & $F_{21}$ Schur & $3$ & $S_3$ & $44$ & $38$ & $6$ & $288$ & --- & Rank-$1$ Schur border ($t=2, u=2$), $44\times 44$ $LDL^T$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{The Universal Seidel Higher-Trace Congruence Tower (\texorpdfstring{$k = 3, 4, 5$}{k = 3, 4, 5}) and Sharp \texorpdfstring{$k = 9$}{k = 9} Breakdown}
+\label{sec:trace-tower}
+
+Write any symmetric $\pm 1$ matrix $A \in \{-1, +1\}^{N \times N}$ with $A_{ii} = +1$ as $A = J_N - 2M$, where $M \in \{0, 1\}^{N \times N}$ is the adjacency matrix of a simple graph $G_M = (V, E)$ with $|E|$ edges, vertex degrees $d_i = \sum_j M_{ij}$ ($\sum d_i = 2|E|$), and $T = \frac{1}{6}\Tr(M^3)$ triangles.
+
+\begin{theorem}[Universal Seidel Higher-Trace Congruence Tower for $k \in \{3, 4, 5\}$]
+\label{thm:trace-tower}
+For \emph{every} $N \ge 1$ and \emph{every} symmetric matrix $A = J_N - 2M \in \{-1, +1\}^{N \times N}$ with $A_{ii} = +1$:
+\begin{enumerate}
+  \item \textbf{Exact $k = 3$ law:} $\Tr(A^3) = N^3 - 12 N |E| + 12\sum_{i=1}^N d_i^2 - 48 T$, whence $\Tr(A^3) \equiv N^3 \pmod{12}$ for all $N$, and $\Tr(A^3) \equiv N^3 \pmod{24}$ for every even $N$.
+  \item \textbf{Exact $k = 4$ law:} $\Tr(A^4) \equiv N^4 \pmod{16}$ for all $N$, and $\Tr(A^4) \equiv N^4 \pmod{64}$ for every even $N$.
+  \item \textbf{Exact $k = 5$ law:} $\Tr(A^5) \equiv N^5 \pmod{20}$ for all $N$, and $\Tr(A^5) \equiv N^5 \pmod{160}$ for every even $N$.
+  \item \textbf{Triple-locked odd-$N$ edge-parity law:} For every odd $N$, all three normalized trace residues lock identically to the edge parity of $G_M$:
+  \begin{equation}\label{eq:triple-lock}
+    \frac{\Tr(A^3) - N^3}{12} \;\equiv\; \frac{\Tr(A^4) - N^4}{16} \;\equiv\; \frac{\Tr(A^5) - N^5}{20} \;\equiv\; |E| \pmod 2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $S_2^{\deg} \coloneqq \sum_{i=1}^N d_i^2$. Since $d_i^2 \equiv d_i \pmod 2$ and $\sum d_i = 2|E|$, we have $2 \mid S_2^{\deg}$ unconditionally (Lean~4: \texttt{even\_sum\_sq\_of\_even\_sum}). We expand $\Tr((J_N - 2M)^k)$ using $J_N^a = N^{a-1} J_N$ ($a \ge 1$), $\Tr(J_N M) = 2|E|$, $\Tr(J_N M^2) = S_2^{\deg}$, and $\Tr(J_N M^3) = \sum_{u,v} (M^3)_{uv} = 2\sum_{\{b,c\} \in E} d_b d_c \eqqcolon 2 W$.
+
+\emph{Case $k = 3$:} $\Tr(A^3) = N^3 - 6\Tr(J_N^2 M) + 12\Tr(J_N M^2) - 8\Tr(M^3) = N^3 - 12 N |E| + 12 S_2^{\deg} - 48 T$. Since $2 \mid S_2^{\deg}$, $12 S_2^{\deg} \equiv 0 \pmod{24}$ and $48 T \equiv 0 \pmod{24}$; hence $12 \mid (\Tr(A^3) - N^3)$ always, $24 \mid (\Tr(A^3) - N^3)$ for even $N$, and $(\Tr(A^3) - N^3)/12 \equiv -N|E| \equiv |E| \pmod 2$ for odd $N$ (Lean~4: \texttt{tr3\_universal\_congruence}).
+
+\emph{Case $k = 4$:} Collecting cyclic words in $(J_N - 2M)^4$ gives
+\[
+  \Tr(A^4) \;=\; N^4 - 16 N^2 |E| + 16 N S_2^{\deg} + 32 |E|^2 - 64 W + 16 \Tr(M^4).
+\]
+Now $\Tr(M^4) = \sum_{i,j} (M^2)_{ij}^2 = S_2^{\deg} + 2\sum_{i < j} (M^2)_{ij}^2$. Because $x^2 \equiv x \pmod 2$ for every integer $x$, we write $\sum_{i < j} (M^2)_{ij}^2 = P + 2 R$ where $P \coloneqq \sum_{i < j} (M^2)_{ij}$ satisfies $2 P = \sum_{i \neq j} (M^2)_{ij} = S_2^{\deg} - 2|E|$, and $R \in \Z$. Substituting $16 \Tr(M^4) = 16 S_2^{\deg} + 32 P + 64 R$ triggers the exact cancellation
+\[
+  32 |E|^2 + 16 S_2^{\deg} + 32 P \;=\; 32 |E|^2 + 32 S_2^{\deg} - 32 |E| \;=\; 32 S_2^{\deg} + 32 |E|(|E| - 1) \;\equiv\; 0 \pmod{64},
+\]
+since $2 \mid S_2^{\deg}$ and $2 \mid |E|(|E|-1)$. Thus $\Tr(A^4) - N^4 \equiv -16 N^2 |E| + 16 N S_2^{\deg} \pmod{64}$, which is divisible by $16$ always, by $64$ whenever $2 \mid N$, and satisfies $(\Tr(A^4)-N^4)/16 \equiv -N^2|E| \equiv |E| \pmod 2$ for odd $N$ (Lean~4: \texttt{tr4\_universal\_congruence}).
+
+\emph{Case $k = 5$:} Grouping cyclic words in $(J_N - 2M)^5$ by number of $M$-factors ($j = 1, \dots, 5$) yields
+\[
+  \Tr(A^5) \;=\; N^5 - 20 N^3 |E| + 20 N^2 S_2^{\deg} + 80 N |E|^2 - 80 N W - 80 |E| S_2^{\deg} + 80\Tr(J_N M^4) - 32\Tr(M^5).
+\]
+Observe that $\Tr(J_N M^4) = \sum_i (M^4)_{ii} + 2\sum_{i < j} (M^4)_{ij}$, and $\sum_i (M^4)_{ii} = \sum_{i,v} (M^2)_{iv}^2 \equiv \sum_{i,v} (M^2)_{iv} = S_2^{\deg} \equiv 0 \pmod 2$; hence $\Tr(J_N M^4) = 2 U$ is even, so $80\Tr(J_N M^4) = 160 U$. Moreover, every closed walk of length~$5$ in a loopless graph is primitive (as $5$ is prime) and distinct from its reversal (as $5$ is odd, forbidding palindromic closed $5$-walks), so cyclic shift and reversal partition all closed $5$-walks into orbits of size~$10$; thus $\Tr(M^5) = 10 V$ and $-32\Tr(M^5) = -320 V$. Therefore $\Tr(A^5) - N^5$ is divisible by $20$ always, by $160$ whenever $2 \mid N$, and satisfies $(\Tr(A^5) - N^5)/20 \equiv -N^3|E| \equiv |E| \pmod 2$ for odd $N$ (Lean~4: \texttt{tr5\_universal\_congruence}). Combining the three odd-$N$ congruences proves~\eqref{eq:triple-lock} (Lean~4: \texttt{odd\_n\_triple\_locked\_parity}).
+\end{proof}
+
+\begin{proposition}[Universal Mod-$12$ Law and Sharp Breakdown of $4k$ at $k = 9$]
+\label{prop:k9}
+Every symmetric matrix $A = J_N - 2M \in \{-1, +1\}^{N \times N}$ ($A_{ii} = +1$) satisfies $\Tr(A^9) \equiv N^9 \pmod{12}$, yet the linear modulus $4k = 36$ fails sharply at $k = 9$ (the first odd prime-square $3^2$, where $4\rad_{\mathrm{odd}}(9) = 12$).
+\end{proposition}
+
+\begin{proof}
+Expanding $(J_N - 2M)^9$ gives $\Tr(A^9) \equiv N^9 - 18 N^7 \Tr(J_N M) = N^9 - 36 N^7 |E| \equiv N^9 \pmod 4$, while Zarelua's Euler--Fermat matrix congruence~\cite{Zarelua2008} gives $\Tr(A^9) \equiv \Tr(A^3) \pmod 9$. Combined with Theorem~\ref{thm:trace-tower}(1) ($\Tr(A^3) \equiv N^3 \equiv N^9 \pmod 3$), this proves $\Tr(A^9) \equiv N^9 \pmod{12}$ unconditionally. Conversely, since $\Tr(A^9) \equiv \Tr(A^3) \pmod 9$ and $N^9 \equiv N^3 \pmod 9$ (as $N^9 - N^3 = N^3(N^3-1)(N^3+1)$ is always divisible by~$9$), any matrix with $\Tr(A^3) \not\equiv N^3 \pmod 9$ violates $\Tr(A^9) \equiv N^9 \pmod{36}$. Explicitly, for the $5 \times 5$ matrix $A_{K_3}$ obtained from $J_5$ by flipping the three edges of a triangle ($|E| = 3, T = 1$), Theorem~\ref{thm:trace-tower}(1) yields $\Tr(A_{K_3}^3) - 5^3 = -84 \equiv 6 \not\equiv 0 \pmod 9$, and direct computation gives $\Tr(A_{K_3}^9) = 55{,}049$, whence $\Tr(A_{K_3}^9) - 5^9 = -1{,}898{,}076 \equiv 0 \pmod{12}$ yet $\equiv 24 \not\equiv 0 \pmod{36}$ (Lean~4: \texttt{k9\_breakdown\_exact\_witness}).
+\end{proof}
+
+\section{Third-Moment Cubic-Lattice Obstructions Beyond Both \texorpdfstring{$F_\mu > 0$}{F > 0} and \texorpdfstring{$E_\mu > 0$}{E > 0}}
+\label{sec:cubic-lattice}
+
+When $N_0 = m\ell + 3$ ($r = 3$), the three non-conjugate eigenvalues $\lambda_1, \lambda_2, \lambda_3 \le \mu$ of $A$ are the real roots of the monic integer cubic $f(x) = x^3 - e_1 x^2 + e_2 x - e_3 \in \Z[x]$, where $e_1 = S_1 = N_0 - \ell T_1$ and $e_2 = \frac{S_1^2 - S_2}{2} \in \Z$ are uniquely determined by $(N_0, d)$, leaving a \emph{single} integer parameter $e_3 \in \Z$. Real-rootedness requires non-negative cubic discriminant
+\begin{equation}\label{eq:cubic-disc}
+  \Delta(e_1, e_2, e_3) \;=\; -27 e_3^2 + (18 e_1 e_2 - 4 e_1^3) e_3 + (e_1^2 e_2^2 - 4 e_2^3) \;\ge\; 0,
+\end{equation}
+while $\lambda_{\max} \le \mu$ requires $\mu \ge \frac{e_1 + \sqrt{e_1^2 - 3 e_2}}{3}$ and $f(\mu) \ge 0$, i.e., $e_3 \le \mu^3 - e_1 \mu^2 + e_2 \mu$. Moreover, by Newton's identities (Lean~4: \texttt{cubic\_newton\_s3}), $S_3(e_3) = e_1^3 - 3 e_1 e_2 + 3 e_3$, $S_4(e_3) = e_1 S_3 - e_2 S_2 + e_3 S_1$, and $S_5(e_3) = e_1 S_4 - e_2 S_3 + e_3 S_2$ must satisfy all congruences of Theorem~\ref{thm:trace-tower}.
+
+\begin{theorem}[Strict Finite-Dimensional Exclusions Beyond Both $F_\mu > 0$ and $E_\mu > 0$]
+\label{thm:cubic-lattice}
+Combining~\eqref{eq:cubic-disc}, $e_3 \le \mu^3 - e_1\mu^2 + e_2\mu$, Theorem~\ref{thm:trace-tower}, and Forbidden-Gap Monotonicity~\cite{Eriksson2026_3RT8} strictly improves both the Master Cauchy--Schwarz ($F_\mu \ge 0$) and Galois--Rayleigh ($E_\mu \ge 0$) bounds:
+\begin{enumerate}
+  \item \textbf{Mod-$12$ singleton kill on cubic $D_7$ at $d = 11$:} For $\alpha = \alpha(D_7, 1) = 1/(\csc(\pi/14) - 1)$ at $d = 11, N_0 = 15$ ($\ell = 4, m = 3, r = 3, S_1 = -1, S_2 = 129, e_1 = -1, e_2 = -64$), both $F_\mu = +386 > 0$ and $E_\mu > 0$ pass. However,~\eqref{eq:cubic-disc} forces $e_3 \ge -177$ while $\mu_7^3 + \mu_7^2 - 64\mu_7 < -176$ forces $e_3 \le -177$, isolating the unique integer $e_3 = -177$. At $e_3 = -177$, $\Tr(A^3) = 4 \cdot 88 + (-1 - 192 - 531) = -372 \equiv 0 \not\equiv 3 \equiv 15^3 \pmod{12}$, contradicting Theorem~\ref{thm:trace-tower}(1) and proving
+  \[
+    N_{\alpha(D_7, 1)}(11) \;\le\; 14 \qquad (\text{vs.\ Master CS } \le 16,\;\; \text{Galois--Rayleigh } \le 15).
+  \]
+  \item \textbf{Empty integer-cubic interval on non-abelian $F_{21}$ ($S_3$) at $d = 25$:} For $\alpha = 1/(\mu_{21} - 1)$ at $d = 25, N_0 = 36$ ($\ell = 11, m = 3, r = 3, S_1 = -8, S_2 = 504, e_1 = -8, e_2 = -220$), both $F_\mu = +1448 > 0$ and $E_\mu > 0$ pass. However,~\eqref{eq:cubic-disc} forces $e_3 \ge -818$ while $\mu_{21}^3 + 8\mu_{21}^2 - 220\mu_{21} < -818$ forces $e_3 \le -819$ (empty integer interval), proving
+  \[
+    N_{\frac{1}{\mu_{21} - 1}}(25) \;\le\; 35 \qquad (\text{vs.\ Galois--Rayleigh } \le 36).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First rule out strictly larger multiplicities $\ell \ge N_0 - d + 1$ in both cases: on $D_7$ ($N_0 = 15, d = 11, m = 3$), $\ell \ge 6$ gives $r = 15 - 3\ell < 0$ (forbidden by multiplicity), while $\ell = 5$ gives $r = 0$, requiring $S_2 = 15^2 - 5(24) = 105 = 0$, impossible; similarly, on $F_{21}$ ($N_0 = 36, d = 25, m = 3$), $\ell \ge 13$ gives $r < 0$, while $\ell = 12$ gives $r = 0$ and $S_2 = 36^2 - 12(72) = 432 \neq 0$, impossible. Thus in both cases any realization at $N_0$ must have exact multiplicity $\ell = N_0 - d$ and remainder $r = 3$.
+Both inequalities $\Delta(-1, -64, e_3) < 0$ for all $e_3 \le -178$ and $\Delta(-8, -220, e_3) < 0$ for all $e_3 \le -819$, as well as the mod-$12$ contradiction $-372 \not\equiv 15^3 \pmod{12}$ at $e_3 = -177$ and the emptiness of $e_3 \ge -818 \wedge e_3 \le -819$, are elementary quadratic/integer facts formally verified in Lean~4 (\texttt{d7\_d11\_N15\_disc\_forces\_e3\_ge\_neg177}, \texttt{d7\_d11\_N15\_singleton\_fails\_mod12}, \texttt{f21\_d25\_N36\_disc\_forces\_e3\_ge\_neg818}, \texttt{f21\_d25\_N36\_empty\_integer\_interval}). The exact strict sign checks $E_\mu > 0$, $\mu_7^3 + \mu_7^2 - 64\mu_7 + 176 < 0$ in $\Q[y]/(Q_7)$, and $\mu_{21}^3 + 8\mu_{21}^2 - 220\mu_{21} + 818 < 0$ in $\Q[y]/(Q_{21})$ are certified with zero floats via adaptive Sturm interval arithmetic in Section~\ref{sec:certs}. Applying Forbidden-Gap Monotonicity~\cite[Theorem~2.1(4)]{Eriksson2026_3RT8} yields both upper bounds unconditionally.
+\end{proof}
+
+\section{Exact Zero-Float Verification, Figure, and Open Problems}
+\label{sec:certs}
+
+Our companion stdlib verifier \texttt{scripts/verify\_nonabelian\_seidel.py} audits its own AST ($0$ float literals, $0$ \texttt{float()} calls, $0$ \texttt{ast.Div} nodes) and certifies $322$ exact assertions: all four Frobenius Cayley matrices of Table~\ref{tab:cosets}, their $\Z^{n\times n}$ minimal annihilators, pure-$\F_q[y]$ distinct-degree Dedekind Galois certificates ($S_3, S_4, S_5, S_6$), five full $N \times N$ entry-by-entry $\Q[y]/(Q(y))$ pivoted $P G P^T = L D L^T$ reconstructions (Table~\ref{tab:frob-certs}), the abelian collapse of $\Z_p$-constant $F_{21}$, the $k = 3, 4, 5$ Seidel trace tower across $16$ even and odd matrices plus exact empirical $k = 6, \dots, 10$ trace-gcd checks and the $k = 9$ counterexample $A_{K_3}$, and both exact $\Q[y]/(Q(y))$ beyond-Rayleigh cubic-lattice exclusions. Figure~\ref{fig:m4} summarizes all three main results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_nonabelian_seidel.pdf}
+\caption{Three-panel summary of Theorems~\ref{thm:frobenius-parseval}--\ref{thm:cubic-lattice}.
+\textbf{(a)} Universal balanced-coset Frobenius sharpness ratio $(k+1)T_2/n^2 = (p+1)/p > 1$ across primes $p$, highlighting our four certified non-abelian and unsolvable realizations ($F_{20}\,S_4$, $F_{21}\,S_3$, $F_{42}\,S_6$, $F_{55}\,S_5$).
+\textbf{(b)} Seidel higher-trace congruence tower moduli for odd and even $N$ (proved universal laws for $k \in \{3, 4, 5\}$ and sharp $k = 9$ breakdown $12 < 36$; empirical gcds audited by our verifier for $k \in \{6, 7, 8, 10\}$).
+\textbf{(c)} Third-moment $r = 3$ cubic-lattice obstruction on $D_7$ ($d = 11, N_0 = 15$), where $\Delta(e_3) \ge 0$ and $\lambda_{\max} \le \mu_7$ isolate the unique integer $e_3 = -177$, which is annihilated by $\Tr(A^3) \equiv 0 \not\equiv 3 \pmod{12}$ despite $F_\mu = +386 > 0$ and $E_\mu > 0$.}
+\label{fig:m4}
+\end{figure}
+
+\paragraph{Open Problems.}
+\begin{enumerate}
+  \item \textbf{Deterministic all-prime irreducibility and full $S_r$ Galois realization:} Theorem~\ref{thm:frobenius-parseval} proves the exact sharpness ratio $(p+1)/p > 1$ for \emph{every} prime $p \ge 5$ once $\chi_{\rho(A_\chi)}$ is irreducible. Can one construct an explicit closed-form balanced-coset sign rule $\chi_p$ (analogous to Legendre characters or Chebyshev intervals) provably yielding $\Gal(\chi_{\rho(A_{\chi_p})}/\Q) \cong S_r$ for infinitely many primes $p$?
+  \item \textbf{Alternating ($A_5, A_6$) and simple-group ($\mathrm{PSL}_2(\F_q)$) realizations:} Can symmetric $\pm 1$ Cayley matrices on non-solvable simple groups such as $A_5$ or $\mathrm{PSL}_2(\F_q)$ realize totally real \emph{alternating} Galois groups $A_5$ or $A_6$ with all-$t \ge 1$ sharpness?
+  \item \textbf{Exact $2$-adic formula for $\Tr(A^k) - N^k$ on even $N$:} Theorem~\ref{thm:trace-tower} proves universal moduli $\{24, 64, 160\}$ for $k \in \{3, 4, 5\}$ on even $N$, and our verifier's deterministic matrix audit observes $\{192, 896, 1024, 1536, 5120\}$ for $k = 6, \dots, 10$ (and $\{24, 28, 32, 12, 40\}$ on odd $N$). What is the closed-form $2$-adic valuation $v_2(\gcd(\Tr(A^k) - N^k))$ for arbitrary composite $k$?
+\end{enumerate}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}

@@ -1,0 +1,28 @@
+import NonAbelianSeidel
+
+#print axioms NonAbelianSeidel.agl_parseval_trace_norm
+#print axioms NonAbelianSeidel.agl_sharpness_ratio_identity
+#print axioms NonAbelianSeidel.agl_all_t_sharpness
+#print axioms NonAbelianSeidel.agl_plus_parseval_trace_norm
+#print axioms NonAbelianSeidel.agl_plus_all_t_sharpness
+#print axioms NonAbelianSeidel.agl_galois_slope_lt_half_r
+
+#print axioms NonAbelianSeidel.f21_s3_discriminant_nonsquare
+#print axioms NonAbelianSeidel.f20_s4_discriminant_nonsquare
+#print axioms NonAbelianSeidel.f21_s3_all_t_sharpness
+#print axioms NonAbelianSeidel.f20_s4_all_t_sharpness
+#print axioms NonAbelianSeidel.f55_s5_all_t_sharpness
+#print axioms NonAbelianSeidel.f42_s6_all_t_sharpness
+
+#print axioms NonAbelianSeidel.even_sum_sq_of_even_sum
+#print axioms NonAbelianSeidel.tr3_universal_congruence
+#print axioms NonAbelianSeidel.tr4_universal_congruence
+#print axioms NonAbelianSeidel.tr5_universal_congruence
+#print axioms NonAbelianSeidel.odd_n_triple_locked_parity
+
+#print axioms NonAbelianSeidel.cubic_newton_s3
+#print axioms NonAbelianSeidel.d7_d11_N15_disc_forces_e3_ge_neg177
+#print axioms NonAbelianSeidel.d7_d11_N15_singleton_fails_mod12
+#print axioms NonAbelianSeidel.f21_d25_N36_disc_forces_e3_ge_neg818
+#print axioms NonAbelianSeidel.f21_d25_N36_empty_integer_interval
+#print axioms NonAbelianSeidel.k9_breakdown_exact_witness
